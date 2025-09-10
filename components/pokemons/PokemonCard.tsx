@@ -3,20 +3,37 @@ import { Card } from "../Card"
 import ThemedText from "../ThemedText"
 import { useThemeColors } from "@/hooks/useThemeColors"
 import { Link } from "expo-router"
+
 interface Props {
-    style?: ViewStyle,
-    id: number,
+    style?: ViewStyle
+    id: number
     name: string
 }
+
+type PokemonRouteParams = {
+    id: string
+}
+
 export function PokemonCard({ style, id, name }: Props) {
     const colors = useThemeColors()
+    
     return (
-        <Link href={{ pathname: "/pokemon/[id]", params: { id: id } }} asChild>
+        <Link 
+            href={{
+                pathname: "/pokemon/[id]" as any,
+                params: { id: id.toString() }
+            }}
+            asChild
+        >
             <Pressable style={style}>
-                <Card style={[styles.card]}>
-                    <ThemedText variants='caption' style={styles.id} color="grayMedium">#{id.toString().padStart(3, '0')}</ThemedText>
+                <Card style={styles.card}>
+                    <ThemedText variants='caption' style={styles.id} color="grayMedium">
+                        #{id.toString().padStart(3, '0')}
+                    </ThemedText>
                     <Image
-                        source={{ uri: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png` }}
+                        source={{ 
+                            uri: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png` 
+                        }}
                         style={{ width: 72, height: 72 }}
                     />
                     <ThemedText>{name}</ThemedText>
